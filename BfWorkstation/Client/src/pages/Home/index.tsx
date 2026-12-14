@@ -34,7 +34,10 @@ const paths: PathRecord[] = [
 export default () => {
   return (
     <LayoutDefault>
-      <PageContainer title="Главная">
+          <PageContainer title="Главная">
+              <Paragraph>
+                  Проверка автоматического развёртывания через GitHub Actions успешно выполнена.
+              </Paragraph>
         <ProCard>
           <ProList<PathRecord>
             dataSource={paths}
