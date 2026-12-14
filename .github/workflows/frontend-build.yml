@@ -1,0 +1,27 @@
+
+name: Frontend Docker Build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-frontend:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build frontend Docker image
+        run: |
+          docker build --pull \
+            -f Dockerfile.frontend \
+            -t bfworkstation-frontend:latest .
+
+      - name: Verify frontend image
+        run: |
+          docker images bfworkstation-frontend
+          docker image inspect bfworkstation-frontend:latest
