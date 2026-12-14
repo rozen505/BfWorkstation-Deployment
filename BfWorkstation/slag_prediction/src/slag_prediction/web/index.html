@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прогноз состава шлака</title>
+  <link rel="stylesheet" href="/ui/assets/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Доменная печь</p>
+      <h1>Прогноз состава шлака</h1>
+    </div>
+    <div class="header-actions">
+      <label class="theme-control" for="theme-toggle">
+        <input id="theme-toggle" type="checkbox" checked>
+        <span class="theme-switch" aria-hidden="true"></span>
+        <span>Темная тема</span>
+      </label>
+      <div class="service-state" id="service-state" aria-live="polite">
+        <span class="state-dot"></span>
+        <span>Проверка API</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="controls" aria-labelledby="input-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">Исходные данные</p>
+          <h2 id="input-title">Параметры выпуска</h2>
+        </div>
+        <div class="sample-control">
+          <label for="sample-select">Готовый пример</label>
+          <div class="sample-actions">
+            <select id="sample-select"></select>
+            <button class="button button-secondary" id="reset-button" type="button">Восстановить</button>
+          </div>
+        </div>
+      </div>
+
+      <form id="prediction-form">
+        <section class="form-section" aria-labelledby="release-title">
+          <div class="form-section-heading">
+            <h3 id="release-title">Выпуск и интервалы</h3>
+            <p>Интервалы указываются в минутах.</p>
+          </div>
+          <div class="field-grid release-grid" id="release-fields"></div>
+        </section>
+
+        <section class="form-section" aria-labelledby="history-title">
+          <div class="form-section-heading">
+            <h3 id="history-title">Предыдущие анализы шлака</h3>
+            <p>Массовая доля компонентов, %.</p>
+          </div>
+          <div class="history-availability" id="history-availability"></div>
+          <div class="matrix-scroll">
+            <table class="input-matrix" id="history-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">Компонент</th>
+                  <th scope="col">Предыдущий</th>
+                  <th scope="col">2 выпуска назад</th>
+                  <th scope="col">3 выпуска назад</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-section" aria-labelledby="burden-title">
+          <div class="form-section-heading">
+            <h3 id="burden-title">Расчетная химия шихты</h3>
+            <p>Подготовленные значения по семи оборотам.</p>
+          </div>
+          <div class="matrix-scroll">
+            <table class="input-matrix burden-matrix" id="burden-matrix">
+              <thead>
+                <tr>
+                  <th scope="col">Компонент</th>
+                  <th scope="col">1</th>
+                  <th scope="col">2</th>
+                  <th scope="col">3</th>
+                  <th scope="col">4</th>
+                  <th scope="col">5</th>
+                  <th scope="col">6</th>
+                  <th scope="col">7</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="form-section actual-section" aria-labelledby="actual-title">
+          <div class="form-section-heading">
+            <div>
+              <h3 id="actual-title">Фактический состав</h3>
+              <p>Используется только для расчета расхождения и не передается модели.</p>
+            </div>
+            <span class="comparison-badge">Сравнение</span>
+          </div>
+          <div class="field-grid actual-grid" id="actual-fields"></div>
+        </section>
+
+        <div class="form-actions">
+          <p id="form-message" class="form-message" role="alert"></p>
+          <button class="button button-primary" id="predict-button" type="submit">Рассчитать прогноз</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="results" aria-labelledby="result-title">
+      <div class="result-header">
+        <div>
+          <p class="section-kicker">Результат</p>
+          <h2 id="result-title">Состав шлака</h2>
+        </div>
+        <span class="status-badge status-idle" id="prediction-status">Нет расчета</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="metric-block">
+          <span>Среднее отклонение</span>
+          <strong id="mean-error">—</strong>
+          <small>абсолютное, п.п.</small>
+        </div>
+        <div class="metric-block">
+          <span>RMSE</span>
+          <strong id="rmse-error">—</strong>
+          <small>штрафует крупные ошибки, п.п.</small>
+        </div>
+        <div class="metric-block">
+          <span>Максимальная ошибка</span>
+          <strong id="max-error">—</strong>
+          <small id="max-error-component">по компоненту</small>
+        </div>
+        <div class="metric-block">
+          <span>Версия модели</span>
+          <strong id="model-version">—</strong>
+          <small id="model-mode">режим не определен</small>
+        </div>
+      </div>
+
+      <div class="result-table-wrap">
+        <table class="result-table">
+          <thead>
+            <tr>
+              <th scope="col">Компонент</th>
+              <th scope="col">Факт, %</th>
+              <th scope="col">Прогноз, %</th>
+              <th scope="col">Δ, п.п.</th>
+              <th scope="col">|Δ|, п.п.</th>
+            </tr>
+          </thead>
+          <tbody id="result-body">
+            <tr class="empty-row"><td colspan="5">Заполните данные и выполните расчет.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <section class="quality-metrics" aria-labelledby="quality-title">
+        <h3 id="quality-title">Химические и интервальные проверки</h3>
+        <div class="quality-grid">
+          <div class="quality-item">
+            <span>Основность CaO/SiO₂</span>
+            <strong id="basicity-comparison">—</strong>
+            <small id="basicity-delta">факт → прогноз</small>
+          </div>
+          <div class="quality-item">
+            <span>Сумма четырех оксидов</span>
+            <strong id="oxide-sum-comparison">—</strong>
+            <small id="oxide-sum-delta">факт → прогноз</small>
+          </div>
+          <div class="quality-item">
+            <span>Попадание в интервал 80%</span>
+            <strong id="coverage-80">—</strong>
+            <small>компонентов из 4</small>
+          </div>
+          <div class="quality-item">
+            <span>Попадание в интервал 90%</span>
+            <strong id="coverage-90">—</strong>
+            <small>компонентов из 4</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="diagnostics" aria-labelledby="diagnostics-title">
+        <h3 id="diagnostics-title">Диагностика входа</h3>
+        <div class="diagnostic-grid">
+          <div><span>Пропуски признаков</span><strong id="missing-share">—</strong></div>
+          <div><span>За обучающим диапазоном</span><strong id="range-share">—</strong></div>
+          <div><span>Коэффициент неопределенности</span><strong id="uncertainty-factor">—</strong></div>
+        </div>
+        <div class="notice notice-neutral" id="diagnostic-notice">
+          После расчета здесь появятся предупреждения модели.
+        </div>
+      </section>
+
+      <section class="intervals" aria-labelledby="intervals-title">
+        <h3 id="intervals-title">Интервалы прогноза</h3>
+        <div id="interval-list" class="interval-list">
+          <p class="muted">Будут показаны 80- и 90-процентные интервалы.</p>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script src="/ui/assets/app.js" defer></script>
+</body>
+</html>

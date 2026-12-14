@@ -1,0 +1,25 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using System.ComponentModel.DataAnnotations;
+
+
+namespace UBFBaseLibrary.Models.SlagMode
+{
+    public class ProjectFluxes
+    {
+        [Key]
+        public int Id { get; set; }
+
+        public int VariantId { get; set; }
+        public byte Type { get; set; }
+        public string Name { get; set; }
+        public double CaO { get; set; }
+        public double SiO2 { get; set; }
+        public double Al2O3 { get; set; }
+        public double MgO { get; set; }
+        public double S { get; set; }
+        public double Rashod { get; set; }
+    }
+}

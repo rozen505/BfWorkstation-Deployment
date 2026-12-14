@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33213.308
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DbDataTransferApp", "DbDataTransferApp\DbDataTransferApp.csproj", "{E1C44E85-5C6B-4AD6-B9BC-91A788250785}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "CommonServices", "CommonServices\CommonServices.csproj", "{DFCFC2C4-B460-4397-98F7-3BF631797CE1}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Server", "Server\Server.csproj", "{42C722F2-B247-4708-A471-29E0BECCCBDE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PredictionCalculator", "PredictionCalculator\PredictionCalculator.csproj", "{27CFD608-85FA-4F73-86F0-D97DC0D21DE6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SlagSolverLibrary", "..\..\UBFBaseLibrary\SlagSolverLibrary\SlagSolverLibrary.csproj", "{E7400107-A40A-49DB-B79A-AF62562C858B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UBFBaseLibrary", "..\..\UBFBaseLibrary\UBFBaseLibrary\UBFBaseLibrary.csproj", "{301104E6-B88D-4D80-BCA0-863E754DA869}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UBFCalculationLibrary", "..\..\UBFBaseLibrary\UBFCalculationLibrary\UBFCalculationLibrary.csproj", "{4B232A7A-5542-49E2-9C95-37528EDCD3DC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E1C44E85-5C6B-4AD6-B9BC-91A788250785}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1C44E85-5C6B-4AD6-B9BC-91A788250785}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1C44E85-5C6B-4AD6-B9BC-91A788250785}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1C44E85-5C6B-4AD6-B9BC-91A788250785}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DFCFC2C4-B460-4397-98F7-3BF631797CE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DFCFC2C4-B460-4397-98F7-3BF631797CE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DFCFC2C4-B460-4397-98F7-3BF631797CE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DFCFC2C4-B460-4397-98F7-3BF631797CE1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42C722F2-B247-4708-A471-29E0BECCCBDE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42C722F2-B247-4708-A471-29E0BECCCBDE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42C722F2-B247-4708-A471-29E0BECCCBDE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42C722F2-B247-4708-A471-29E0BECCCBDE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{27CFD608-85FA-4F73-86F0-D97DC0D21DE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{27CFD608-85FA-4F73-86F0-D97DC0D21DE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{27CFD608-85FA-4F73-86F0-D97DC0D21DE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{27CFD608-85FA-4F73-86F0-D97DC0D21DE6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E7400107-A40A-49DB-B79A-AF62562C858B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E7400107-A40A-49DB-B79A-AF62562C858B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E7400107-A40A-49DB-B79A-AF62562C858B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E7400107-A40A-49DB-B79A-AF62562C858B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{301104E6-B88D-4D80-BCA0-863E754DA869}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{301104E6-B88D-4D80-BCA0-863E754DA869}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{301104E6-B88D-4D80-BCA0-863E754DA869}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{301104E6-B88D-4D80-BCA0-863E754DA869}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4B232A7A-5542-49E2-9C95-37528EDCD3DC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4B232A7A-5542-49E2-9C95-37528EDCD3DC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4B232A7A-5542-49E2-9C95-37528EDCD3DC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4B232A7A-5542-49E2-9C95-37528EDCD3DC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0560D361-505E-452A-BAAB-FED7DC9F6B49}
+	EndGlobalSection
+EndGlobal

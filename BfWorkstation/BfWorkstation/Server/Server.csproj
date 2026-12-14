@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="8.0.22" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Swagger" Version="7.2.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="7.2.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="7.2.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\PredictionCalculator\Services\SiPredictionsService.cs" Link="SlagPrediction\Shared\SiPredictionsService.cs" />
+    <Compile Include="..\PredictionCalculator\PredictionCalculationOptions.cs" Link="SlagPrediction\Shared\PredictionCalculationOptions.cs" />
+    <ProjectReference Include="..\..\..\UBFBaseLibrary\SlagSolverLibrary\SlagSolverLibrary.csproj" />
+    <ProjectReference Include="..\..\..\UBFBaseLibrary\UBFBaseLibrary\UBFBaseLibrary.csproj" />
+    <ProjectReference Include="..\..\..\UBFBaseLibrary\UBFCalculationLibrary\UBFCalculationLibrary.csproj" />
+    <ProjectReference Include="..\CommonServices\CommonServices.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,26 @@
+{
+  "targets": ["lab_CaO_1", "lab_SiO2_1", "lab_Al2O3_1", "lab_MgO_1"],
+  "forbidden_columns": [
+    "lab_CaO_1",
+    "lab_SiO2_1",
+    "lab_Al2O3_1",
+    "lab_MgO_1",
+    "sum_major",
+    "sum_minor",
+    "Si"
+  ],
+  "time_column": "DateBeg",
+  "split": {
+    "train_fraction": 0.6,
+    "validation_fraction": 0.2,
+    "test_fraction": 0.2
+  },
+  "walk_forward": {
+    "n_splits": 5,
+    "min_train_fraction": 0.5,
+    "tuning_fraction": 0.2
+  },
+  "ridge_alphas": [0.01, 0.1, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0, 1000.0],
+  "delay_threshold_minutes": 120,
+  "shutdown_threshold_minutes": 480
+}

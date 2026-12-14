@@ -1,0 +1,26 @@
+[project]
+name = "slag-prediction"
+version = "0.1.0"
+description = "Reproducible slag composition prediction experiments"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "openpyxl",
+  "matplotlib",
+  "scikit-learn==1.9.0",
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.32,<1",
+]
+
+[project.optional-dependencies]
+recurrent = [
+  "torch>=2.13,<3",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.setuptools.package-data]
+slag_prediction = ["web/*"]
