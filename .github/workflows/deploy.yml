@@ -1,0 +1,99 @@
+
+name: Deploy BfWorkstation
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: bfworkstation-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check deployment configuration
+        run: |
+          test -s /opt/bfworkstation/.env
+          test -f docker-compose.yml
+          docker compose version
+
+      - name: Build frontend
+        run: |
+          docker build --pull \
+            -f Dockerfile.frontend \
+            -t bfworkstation-frontend:latest .
+
+      - name: Build backend
+        run: |
+          docker build --pull \
+            -f Dockerfile.backend \
+            -t bfworkstation-backend:latest .
+
+      - name: Start PostgreSQL
+        run: |
+          docker compose \
+            --env-file /opt/bfworkstation/.env \
+            -f docker-compose.yml up -d postgres
+
+          for i in $(seq 1 30); do
+            if docker compose \
+              --env-file /opt/bfworkstation/.env \
+              -f docker-compose.yml \
+              exec -T postgres \
+              pg_isready -U bfworkstation -d bfworkstation \
+              >/dev/null 2>&1; then
+              echo "PostgreSQL is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+
+          docker compose \
+            --env-file /opt/bfworkstation/.env \
+            -f docker-compose.yml logs --tail=100 postgres
+          exit 1
+
+      - name: Deploy backend
+        run: |
+          docker compose \
+            --env-file /opt/bfworkstation/.env \
+            -f docker-compose.yml \
+            up -d --no-deps --force-recreate backend
+
+      - name: Deploy frontend
+        run: |
+          docker compose \
+            --env-file /opt/bfworkstation/.env \
+            -f docker-compose.yml \
+            up -d --no-deps --force-recreate frontend
+
+      - name: Verify deployment
+        run: |
+          for i in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1/ >/dev/null &&
+               curl --fail --silent http://127.0.0.1/api/Data/GetFurnancesCodes >/dev/null; then
+              echo "Frontend and API are working!"
+
+              docker compose \
+                --env-file /opt/bfworkstation/.env \
+                -f docker-compose.yml ps
+
+              exit 0
+            fi
+            sleep 2
+          done
+
+          docker compose \
+            --env-file /opt/bfworkstation/.env \
+            -f docker-compose.yml logs --tail=100 backend frontend
+
+          exit 1

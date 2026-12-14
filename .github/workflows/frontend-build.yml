@@ -2,11 +2,7 @@
 name: Frontend Docker Build
 
 on:
-  push:
-    branches:
-      - main
   workflow_dispatch:
-
 jobs:
   build-frontend:
     runs-on: self-hosted
