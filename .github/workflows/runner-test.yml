@@ -1,0 +1,28 @@
+
+name: Runner test
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  runner-check:
+    name: Verify Ubuntu server
+    runs-on: self-hosted
+
+    steps:
+      - name: Check server and Docker
+        run: |
+          echo "GitHub Actions runner is working!"
+          echo "Current user:"
+          whoami
+          echo "Server hostname:"
+          hostname
+          echo "Docker version:"
+          docker --version
+          echo "Docker Compose version:"
+          docker compose version
+          echo "Running containers:"
+          docker ps
