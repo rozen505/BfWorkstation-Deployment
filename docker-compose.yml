@@ -1,0 +1,58 @@
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: bfworkstation-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: bfworkstation
+      POSTGRES_USER: bfworkstation
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set password in env file}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    image: bfworkstation-backend:latest
+    container_name: bfworkstation-backend
+    restart: unless-stopped
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_URLS: http://+:5266
+
+      ConnectionStrings__Domceh: "Host=postgres;Port=5432;Database=bfworkstation;Username=bfworkstation;Password=${POSTGRES_PASSWORD}"
+
+      Database__MigrateOnStartup: "true"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    expose:
+      - "5266"
+
+  frontend:
+    image: bfworkstation-frontend:latest
+    container_name: bfworkstation-frontend
+    restart: unless-stopped
+
+    ports:
+      - "80:80"
+
+    depends_on:
+      backend:
+        condition: service_started
+
+volumes:
+  postgres_data:
